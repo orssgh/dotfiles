@@ -63,5 +63,11 @@
   },
   "tui": "fullscreen",
   "agentPushNotifEnabled": true,
-  "effortLevel": "high"
+  "effortLevel": "high",
+  "outputStyle": "Concise",
+  "attribution": {
+    "commit": "",
+    "pr": "",
+    "sessionUrl": false
+  }
 }

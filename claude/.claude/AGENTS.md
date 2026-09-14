@@ -1,9 +1,15 @@
+# Response formatting
+
+- Cite code as `path/to/file.ext:42` — a real path plus line number, never a prose description of where something lives.
+- No emoji in responses.
+- Lead with the answer. Don't restate the question, and don't preface it with what you're about to do.
+- When a command fails, report its actual output verbatim — not a paraphrase of it.
+
 # Git commit style
 
 - Format: `<type>(scope): message` — e.g. `fix(zsh): correct PATH export order`
   - Types: feat, fix, refactor, chore, docs, test, style, perf, build, ci
 - One line subject only, no body, no footer.
-- No `Co-Authored-By` trailer by default — only add one when explicitly using /commit-attributed.
 - Make atomic commits: every file in a commit must be logically related to the others.
   - If a change touches code plus its corresponding hooks, comments, or tests, commit them together as one unit.
   - Unrelated changes go in separate commits, even if made in the same session.
@@ -12,7 +18,6 @@
 
 - Title: same `<type>(scope): message` format as commits, under 70 characters.
 - Body: `## Summary` (1-3 bullets) and `## Test plan` (checklist) only.
-- No attribution footer by default — only add one when explicitly using /sr-attributed.
 - Target branch: main, unless told otherwise.
 
 # Branch workflow
