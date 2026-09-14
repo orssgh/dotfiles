@@ -13,10 +13,32 @@ return {
       local capabilities = require('cmp_nvim_lsp').default_capabilities()
 
       require('mason-lspconfig').setup({
-        ensure_installed = { 'ts_ls', 'eslint', 'pyright', 'lua_ls' },
+        ensure_installed = { 'ts_ls', 'eslint', 'pyright', 'ruff', 'lua_ls' },
         handlers = {
           function(server)
             lspconfig[server].setup({ capabilities = capabilities })
+          end,
+          pyright = function()
+            lspconfig.pyright.setup({
+              capabilities = capabilities,
+              on_new_config = function(config, root_dir)
+                local venv_python = root_dir .. '/.venv/bin/python'
+                if vim.fn.executable(venv_python) == 1 then
+                  config.settings = vim.tbl_deep_extend('force', config.settings or {}, {
+                    python = { pythonPath = venv_python },
+                  })
+                end
+              end,
+            })
+          end,
+          ruff = function()
+            lspconfig.ruff.setup({
+              capabilities = capabilities,
+              -- pyright already covers hover; avoid duplicate/conflicting popups
+              on_attach = function(client)
+                client.server_capabilities.hoverProvider = false
+              end,
+            })
           end,
         },
       })
