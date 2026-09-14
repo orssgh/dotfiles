@@ -62,5 +62,6 @@
     "frontend-design@claude-plugins-official": true
   },
   "tui": "fullscreen",
-  "agentPushNotifEnabled": true
+  "agentPushNotifEnabled": true,
+  "effortLevel": "high"
 }
