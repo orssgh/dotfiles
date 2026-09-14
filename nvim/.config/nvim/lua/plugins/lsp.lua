@@ -7,40 +7,38 @@ return {
   },
   {
     'williamboman/mason-lspconfig.nvim',
-    dependencies = { 'williamboman/mason.nvim', 'neovim/nvim-lspconfig' },
+    dependencies = { 'williamboman/mason.nvim', 'neovim/nvim-lspconfig', 'hrsh7th/cmp-nvim-lsp' },
     config = function()
-      local lspconfig = require('lspconfig')
-      local capabilities = require('cmp_nvim_lsp').default_capabilities()
+      vim.lsp.config('*', {
+        capabilities = require('cmp_nvim_lsp').default_capabilities(),
+      })
 
+      vim.lsp.config('pyright', {
+        -- uv/venv projects: point pyright at the project's own interpreter,
+        -- otherwise it resolves imports against whatever python is on PATH
+        before_init = function(_, config)
+          local venv_python = (config.root_dir or vim.fn.getcwd()) .. '/.venv/bin/python'
+          if vim.fn.executable(venv_python) == 1 then
+            -- mutate settings in place: the client already holds a reference to
+            -- this table, so replacing it here would be dropped on the floor
+            config.settings = config.settings or {}
+            config.settings.python =
+              vim.tbl_deep_extend('force', config.settings.python or {}, { pythonPath = venv_python })
+          end
+        end,
+      })
+
+      vim.lsp.config('ruff', {
+        -- pyright already covers hover; avoid duplicate/conflicting popups
+        on_attach = function(client)
+          client.server_capabilities.hoverProvider = false
+        end,
+      })
+
+      -- mason-lspconfig v2 enables every installed server itself; per-server
+      -- tweaks go through vim.lsp.config above, not a `handlers` table
       require('mason-lspconfig').setup({
         ensure_installed = { 'ts_ls', 'eslint', 'pyright', 'ruff', 'lua_ls' },
-        handlers = {
-          function(server)
-            lspconfig[server].setup({ capabilities = capabilities })
-          end,
-          pyright = function()
-            lspconfig.pyright.setup({
-              capabilities = capabilities,
-              on_new_config = function(config, root_dir)
-                local venv_python = root_dir .. '/.venv/bin/python'
-                if vim.fn.executable(venv_python) == 1 then
-                  config.settings = vim.tbl_deep_extend('force', config.settings or {}, {
-                    python = { pythonPath = venv_python },
-                  })
-                end
-              end,
-            })
-          end,
-          ruff = function()
-            lspconfig.ruff.setup({
-              capabilities = capabilities,
-              -- pyright already covers hover; avoid duplicate/conflicting popups
-              on_attach = function(client)
-                client.server_capabilities.hoverProvider = false
-              end,
-            })
-          end,
-        },
       })
 
       vim.api.nvim_create_autocmd('LspAttach', {
