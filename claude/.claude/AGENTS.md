@@ -23,6 +23,11 @@
   - If it's still open: don't stack unrelated work on it — branch fresh from an updated `main` instead.
 - Branch names: `<type>/<short-description>` — same `type` values as commits, e.g. `feat/skhd-hotkeys`.
 
+# Plugin usage
+
+- `context7` and `code-simplifier` are the always-on pair: use context7 for any library/framework/API doc lookup, and run code-simplifier on non-trivial code changes before considering the work done.
+- Reach for `feature-dev` (code-architect/code-explorer/code-reviewer) only when building a genuinely new feature — not for routine fixes, refactors, or config tweaks.
+
 # Shell tool preference
 
 - When searching via Bash, use `rg` instead of `grep` and `fd` instead of `find` — both are installed on every machine this config runs on.

@@ -55,6 +55,12 @@
       "Bash(glab repo delete:*)"
     ]
   },
+  "enabledPlugins": {
+    "context7@claude-plugins-official": true,
+    "code-simplifier@claude-plugins-official": true,
+    "feature-dev@claude-plugins-official": true,
+    "frontend-design@claude-plugins-official": true
+  },
   "tui": "fullscreen",
   "agentPushNotifEnabled": true
 }
