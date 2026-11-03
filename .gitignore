@@ -33,3 +33,9 @@ claude/.claude/settings.local.json
 # herdr runtime state
 herdr/.config/herdr/herdr.sock.agent
 herdr/.config/herdr/session-snapshots/
+
+# VSCodium: track only User/settings.json
+code/vscodium/Library/Application Support/VSCodium/*
+!code/vscodium/Library/Application Support/VSCodium/User/
+code/vscodium/Library/Application Support/VSCodium/User/*
+!code/vscodium/Library/Application Support/VSCodium/User/settings.json
