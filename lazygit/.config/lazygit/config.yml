@@ -28,8 +28,8 @@ gui:
       - '#cc241d'
     defaultFgColor:
       - '#ebdbb2'
-  authorColors:
-    '*': '#d3869b'
+    authorColors:
+      '*': '#d3869b'
 git:
   diffRenderers:
     - colorArg: always
