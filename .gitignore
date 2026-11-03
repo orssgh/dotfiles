@@ -29,3 +29,7 @@ secrets
 # Machine-specific overrides
 zsh/.zsh/local.zsh
 claude/.claude/settings.local.json
+
+# herdr runtime state
+herdr/.config/herdr/herdr.sock.agent
+herdr/.config/herdr/session-snapshots/
