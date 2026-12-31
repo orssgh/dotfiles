@@ -1,5 +1,5 @@
 aloxaf/fzf-tab
 zsh-users/zsh-autosuggestions
 zsh-users/zsh-history-substring-search
-zsh-users/zsh-syntax-highlighting
+zsh-users/zsh-syntax-highlighting conditional:is-not-apple-terminal
 zsh-users/zsh-completions

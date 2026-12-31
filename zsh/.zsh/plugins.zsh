@@ -12,6 +12,9 @@ functions_path=$(brew --prefix)/opt/antidote/share/antidote/functions
 fpath=($functions_path $fpath)
 autoload -Uz antidote
 
+# Apple Terminal: skip plugins gated with `conditional:is-not-apple-terminal`.
+is-not-apple-terminal() { [[ "$TERM_PROGRAM" != "Apple_Terminal" ]] }
+
 # Generate a new static file whenever .zsh_plugins.txt is updated.
 if [[ ! ${zsh_plugins}.zsh -nt ${zsh_plugins}.txt ]]; then
   antidote bundle <${zsh_plugins}.txt >|${zsh_plugins}.zsh

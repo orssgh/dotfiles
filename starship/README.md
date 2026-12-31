@@ -13,3 +13,5 @@ stow starship/no-git   # or starship/git
 ```
 
 Both variants set `STARSHIP_CONFIG` and call `starship init zsh` from `.zsh/starship.zsh`, which `zsh/.zshrc` sources automatically.
+
+Starship is skipped when `$TERM_PROGRAM` is `Apple_Terminal` (the stock Terminal.app font lacks the Nerd Font glyphs), leaving the default zsh prompt.
