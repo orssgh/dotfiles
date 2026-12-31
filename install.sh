@@ -10,6 +10,7 @@ set -euo pipefail
 FORMULAE=(
   stow
   neovim
+  tree-sitter-cli
   tmux
   starship
   eza
