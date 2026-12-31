@@ -20,14 +20,6 @@
 - Body: `## Summary` (1-3 bullets) and `## Test plan` (checklist) only.
 - Target branch: main, unless told otherwise.
 
-# Branch workflow
-
-- Before starting new work: `git fetch`, then check the current branch's PR/MR status
-  (`gh pr view --json state` or `glab mr view`).
-  - If it was merged, or you're already on `main`: switch to `main`, `git pull`, then create and switch to a new branch (`git switch -c`).
-  - If it's still open: don't stack unrelated work on it — branch fresh from an updated `main` instead.
-- Branch names: `<type>/<short-description>` — same `type` values as commits, e.g. `feat/skhd-hotkeys`.
-
 # Plugin usage
 
 - `context7` and `code-simplifier` are the always-on pair: use context7 for any library/framework/API doc lookup, and run code-simplifier on non-trivial code changes before considering the work done.
