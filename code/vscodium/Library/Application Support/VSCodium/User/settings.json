@@ -169,5 +169,7 @@
     "breadcrumbs.enabled": false,
     "editor.stickyScroll.enabled": false,
     "editor.renderControlCharacters": false,
-    "workbench.editor.showTabs": "none"
+    "workbench.editor.showTabs": "none",
+    "workbench.statusBar.visible": false,
+    "workbench.editor.editorActionsLocation": "hidden"
 }
